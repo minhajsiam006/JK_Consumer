@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7ad18" />
+  <meta name="description" content="Suncoolz Basil Seed Drink — real fruit, tiny seeds, big refreshment." />
+  <title>Suncoolz — Sip the Sunshine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Paytone+One&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="page-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Suncoolz home">
+      <span class="brand-sun" aria-hidden="true"></span>
+      <span>Suncoolz</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#flavours">Flavours</a>
+      <a href="#goodness">Our goodness</a>
+      <a href="#story">Our story</a>
+    </nav>
+    <a class="header-cta" href="#contact">Find Suncoolz <span>↗</span></a>
+    <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home" data-flavour="mango">
+      <div class="hero-grain"></div>
+      <div class="fruit fruit-one" aria-hidden="true">🥭</div>
+      <div class="fruit fruit-two" aria-hidden="true">🥭</div>
+      <div class="spark spark-one" aria-hidden="true">✦</div>
+      <div class="spark spark-two" aria-hidden="true">✦</div>
+
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Made with real fruit juice</p>
+        <h1>Sip the<br /><em>sunshine.</em></h1>
+        <p class="hero-text">A playful mix of juicy fruit and tiny basil seeds. Smooth, fruity and made for brighter
+          days.</p>
+        <a class="pill-button" href="#flavours">Taste the range <span>↓</span></a>
+      </div>
+
+      <div class="hero-product" aria-live="polite">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="bottle-glow"></div>
+        <img id="heroBottle" src="assets/products/mango.png" alt="Suncoolz Mango Basil Seed Drink bottle" />
+        <div class="seed-cloud seed-cloud-one" aria-hidden="true"></div>
+        <div class="seed-cloud seed-cloud-two" aria-hidden="true"></div>
+      </div>
+
+      <div class="flavour-control">
+        <p>Choose your flavour</p>
+        <div class="flavour-dots" role="group" aria-label="Choose a flavour">
+          <button class="flavour-dot active" data-flavour="mango" aria-label="Mango" style="--dot:#f6a500"></button>
+          <button class="flavour-dot" data-flavour="orange" aria-label="Orange" style="--dot:#f36b21"></button>
+          <button class="flavour-dot" data-flavour="strawberry" aria-label="Strawberry" style="--dot:#ed3f64"></button>
+          <button class="flavour-dot" data-flavour="lychee" aria-label="Lychee" style="--dot:#ee6e9e"></button>
+          <button class="flavour-dot" data-flavour="pomegranate" aria-label="Pomegranate"
+            style="--dot:#ba1640"></button>
+        </div>
+        <strong id="flavourName">Mango</strong>
+        <span class="flavour-timer" aria-hidden="true"><i></i></span>
+      </div>
+
+      <div class="scroll-note"><span></span> Scroll to explore</div>
+    </section>
+
+    <section class="marquee" aria-label="Product highlights">
+      <div class="marquee-track">
+        <span>Real fruit juice</span><i>✦</i><span>Playful basil seeds</span><i>✦</i><span>290ml of
+          sunshine</span><i>✦</i>
+        <span>Real fruit juice</span><i>✦</i><span>Playful basil seeds</span><i>✦</i><span>290ml of
+          sunshine</span><i>✦</i>
+      </div>
+    </section>
+
+    <section class="flavours section-pad" id="flavours">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow green"><span></span> Meet the family</p>
+          <h2>Five ways to<br /><em>feel refreshed.</em></h2>
+        </div>
+        <p>From sunshine-sweet mango to bright, juicy pomegranate — there is a Suncoolz mood for every moment.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card card-mango reveal" data-card-flavour="mango">
+          <div class="card-top"><span>01</span><span>Sunshine sweet</span></div>
+          <img src="assets/products/mango.png" alt="Mango Suncoolz" />
+          <h3>Mango</h3>
+          <p>Golden, mellow, tropical.</p>
+        </article>
+        <article class="product-card card-orange reveal" data-card-flavour="orange">
+          <div class="card-top"><span>02</span><span>Bright &amp; zesty</span></div>
+          <img src="assets/products/orange.png" alt="Orange Suncoolz" />
+          <h3>Orange</h3>
+          <p>Citrusy, vibrant, refreshing.</p>
+        </article>
+        <article class="product-card card-strawberry reveal" data-card-flavour="strawberry">
+          <div class="card-top"><span>03</span><span>Berry happy</span></div>
+          <img src="assets/products/strawberry.png" alt="Strawberry Suncoolz" />
+          <h3>Strawberry</h3>
+          <p>Sweet, joyful, familiar.</p>
+        </article>
+        <article class="product-card card-lychee reveal" data-card-flavour="lychee">
+          <div class="card-top"><span>04</span><span>Soft &amp; floral</span></div>
+          <img src="assets/products/lychee.png" alt="Lychee Suncoolz" />
+          <h3>Lychee</h3>
+          <p>Delicate, juicy, dreamy.</p>
+        </article>
+        <article class="product-card card-pomegranate reveal" data-card-flavour="pomegranate">
+          <div class="card-top"><span>05</span><span>Deep &amp; juicy</span></div>
+          <img src="assets/products/pomegranate.png" alt="Pomegranate Suncoolz" />
+          <h3>Pomegranate</h3>
+          <p>Bold, rich, delicious.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="goodness" id="goodness">
+      <div class="goodness-art reveal">
+        <span class="art-word">GOOD</span>
+        <img src="assets/products/orange.png" alt="Suncoolz Orange bottle" />
+        <span class="art-word bottom">STUFF</span>
+        <div class="round-stamp">Shake • Sip • Smile •</div>
+      </div>
+      <div class="goodness-copy reveal">
+        <p class="eyebrow light"><span></span> Little seeds. Big character.</p>
+        <h2>Refreshment<br />with a <em>twist.</em></h2>
+        <p>Suncoolz pairs real fruit flavour with naturally textural basil seeds for a drink that is as fun to look at
+          as it is to sip.</p>
+        <div class="facts">
+          <div><strong>01</strong><span>Real fruit<br />juice</span></div>
+          <div><strong>02</strong><span>Signature<br />basil seeds</span></div>
+          <div><strong>03</strong><span>Smooth, fruity<br />refreshment</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story section-pad" id="story">
+      <div class="story-copy reveal">
+        <p class="eyebrow green"><span></span> Born for bright days</p>
+        <h2>Put a little<br /><em>sun in your day.</em></h2>
+        <p>At Suncoolz, refreshment should never feel ordinary. That is why every bottle is packed with bold fruit
+          flavour, tiny dancing seeds and plenty of personality.</p>
+        <a href="#contact" class="text-link">Discover our world <span>↗</span></a>
+      </div>
+      <div class="story-visual reveal">
+        <div class="sun-disc"></div>
+        <img src="assets/products/pomegranate.png" alt="Suncoolz Pomegranate bottle" />
+        <p>Shake it up<br />before you sip!</p>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <div class="cta-inner reveal">
+        <p>Ready for something fruity?</p>
+        <h2>Catch the<br /><em>Suncoolz feeling.</em></h2>
+        <a href="https://jkconsumer.netlify.app/" class="pill-button dark">Talk to JK Consumer <span>↗</span></a>
+      </div>
+      <div class="bottle-line" aria-hidden="true">
+        <img src="assets/products/lychee.png" alt="" />
+        <img src="assets/products/mango.png" alt="" />
+        <img src="assets/products/orange.png" alt="" />
+        <img src="assets/products/strawberry.png" alt="" />
+        <img src="assets/products/pomegranate.png" alt="" />
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home"><span class="brand-sun"></span><span>Suncoolz</span></a>
+    <p>A JK Consumer brand</p>
+    <div><a href="#flavours">Flavours</a><a href="#goodness">Goodness</a><a href="#story">Story</a></div>
+    <p>© <span id="year"></span> JK Consumer</p>
+  </footer>
+
+  <div class="mobile-menu" aria-hidden="true">
+    <a href="#flavours">Flavours</a><a href="#goodness">Our goodness</a><a href="#story">Our story</a><a
+      href="#contact">Find Suncoolz</a>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
