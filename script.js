@@ -2,8 +2,8 @@ const flavours = {
   mango: { name: 'Mango', color: '#f7ad18', emoji: '🥭', image: 'assets/products/mango.png' },
   orange: { name: 'Orange', color: '#f36b21', emoji: '🍊', image: 'assets/products/orange.png' },
   strawberry: { name: 'Strawberry', color: '#ed5574', emoji: '🍓', image: 'assets/products/strawberry.png' },
-  lychee: { name: 'Lychee', color: '#e8719a', emoji: '●', image: 'assets/products/lychee.png' },
-  pomegranate: { name: 'Pomegranate', color: '#b91746', emoji: '🔴', image: 'assets/products/pomegranate.png' }
+  lychee: { name: 'Lychee', color: '#e8719a', emoji: '', image: 'assets/products/lychee.png' },
+  pomegranate: { name: 'Pomegranate', color: '#b91746', emoji: '', image: 'assets/products/pomegranate.png' }
 };
 
 const hero = document.querySelector('.hero');
@@ -42,7 +42,10 @@ function selectFlavour(key, { resetAutoplay = true } = {}) {
     heroBottle.src = flavour.image;
     heroBottle.alt = `Suncoolz ${flavour.name} Basil Seed Drink bottle`;
     flavourName.textContent = flavour.name;
-    fruitEls.forEach(el => el.textContent = flavour.emoji);
+    fruitEls.forEach(el => {
+      el.textContent = flavour.emoji;
+      el.dataset.fruit = key;
+    });
     heroProduct.classList.remove('switching');
   }, 260);
   if (resetAutoplay) scheduleAutoplay();
@@ -189,21 +192,41 @@ let pointerX = window.innerWidth / 2;
 let pointerY = window.innerHeight / 2;
 let followerX = pointerX;
 let followerY = pointerY;
-let previousX = pointerX;
-let previousY = pointerY;
+let dotX = pointerX;
+let dotY = pointerY;
+let cursorAngle = 0;
+let cursorStretch = 1;
+let lastCursorTime = performance.now();
+let cursorInitialized = false;
 let cursorFrame;
 
-function renderCursor() {
-  followerX += (pointerX - followerX) * 0.16;
-  followerY += (pointerY - followerY) * 0.16;
-  const velocityX = pointerX - previousX;
-  const velocityY = pointerY - previousY;
-  const speed = Math.min(10, Math.hypot(velocityX, velocityY) * 0.045);
-  const angle = Math.atan2(velocityY, velocityX) * 180 / Math.PI;
-  cursorBlob.style.transform = `translate3d(${followerX}px,${followerY}px,0) translate(-50%,-50%) rotate(${angle}deg) scaleX(${1 + speed * 0.025})`;
-  cursorLabel.style.transform = `rotate(${-angle}deg)`;
-  previousX = pointerX;
-  previousY = pointerY;
+function renderCursor(time) {
+  const deltaTime = Math.min(Math.max((time - lastCursorTime) / 1000, 0), 0.034);
+  lastCursorTime = time;
+
+  const followerEase = 1 - Math.exp(-13.5 * deltaTime);
+  const dotEase = 1 - Math.exp(-34 * deltaTime);
+  followerX += (pointerX - followerX) * followerEase;
+  followerY += (pointerY - followerY) * followerEase;
+  dotX += (pointerX - dotX) * dotEase;
+  dotY += (pointerY - dotY) * dotEase;
+
+  const lagX = pointerX - followerX;
+  const lagY = pointerY - followerY;
+  const lagDistance = Math.hypot(lagX, lagY);
+  if (lagDistance > 1.5) {
+    const targetAngle = Math.atan2(lagY, lagX) * 180 / Math.PI;
+    const angleDelta = ((targetAngle - cursorAngle + 540) % 360) - 180;
+    cursorAngle += angleDelta * (1 - Math.exp(-11 * deltaTime));
+  }
+
+  const maxStretch = cursorRoot.classList.contains('active') ? 0.045 : 0.11;
+  const targetStretch = 1 + Math.min(maxStretch, lagDistance * 0.0018);
+  cursorStretch += (targetStretch - cursorStretch) * (1 - Math.exp(-10 * deltaTime));
+
+  cursorBlob.style.transform = `translate3d(${followerX.toFixed(2)}px,${followerY.toFixed(2)}px,0) translate(-50%,-50%) rotate(${cursorAngle.toFixed(2)}deg) scaleX(${cursorStretch.toFixed(3)})`;
+  cursorDot.style.transform = `translate3d(${dotX.toFixed(2)}px,${dotY.toFixed(2)}px,0) translate(-50%,-50%)`;
+  cursorLabel.style.transform = `rotate(${-cursorAngle.toFixed(2)}deg)`;
   cursorFrame = requestAnimationFrame(renderCursor);
 }
 
@@ -224,7 +247,14 @@ window.addEventListener('pointermove', event => {
   if (!finePointer.matches || reducedMotion.matches || event.pointerType !== 'mouse') return;
   pointerX = event.clientX;
   pointerY = event.clientY;
-  cursorDot.style.transform = `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%)`;
+  if (!cursorInitialized) {
+    followerX = dotX = pointerX;
+    followerY = dotY = pointerY;
+    cursorAngle = 0;
+    cursorStretch = 1;
+    lastCursorTime = performance.now();
+    cursorInitialized = true;
+  }
   cursorRoot.classList.add('visible');
 }, { passive: true });
 
@@ -242,7 +272,10 @@ document.addEventListener('pointerout', event => {
 
 document.addEventListener('pointerdown', () => cursorRoot.classList.add('pressed'));
 document.addEventListener('pointerup', () => cursorRoot.classList.remove('pressed'));
-document.documentElement.addEventListener('mouseleave', () => cursorRoot.classList.remove('visible'));
+document.documentElement.addEventListener('mouseleave', () => {
+  cursorRoot.classList.remove('visible');
+  cursorInitialized = false;
+});
 finePointer.addEventListener('change', event => event.matches ? enableCursor() : disableCursor());
 reducedMotion.addEventListener('change', event => event.matches ? disableCursor() : enableCursor());
 enableCursor();
