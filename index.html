@@ -48,7 +48,7 @@
         <a class="pill-button" href="#flavours">Taste the range <span>↓</span></a>
       </div>
 
-      <div class="hero-product" aria-live="polite">
+      <div class="hero-product" aria-live="polite" role="button" tabindex="0" aria-label="Show next flavour" data-cursor="Shake">
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
         <div class="bottle-glow"></div>
@@ -93,31 +93,31 @@
       </div>
 
       <div class="product-grid">
-        <article class="product-card card-mango reveal" data-card-flavour="mango">
+        <article class="product-card card-mango reveal" data-card-flavour="mango" data-cursor="Taste">
           <div class="card-top"><span>01</span><span>Sunshine sweet</span></div>
           <img src="assets/products/mango.png" alt="Mango Suncoolz" />
           <h3>Mango</h3>
           <p>Golden, mellow, tropical.</p>
         </article>
-        <article class="product-card card-orange reveal" data-card-flavour="orange">
+        <article class="product-card card-orange reveal" data-card-flavour="orange" data-cursor="Taste">
           <div class="card-top"><span>02</span><span>Bright &amp; zesty</span></div>
           <img src="assets/products/orange.png" alt="Orange Suncoolz" />
           <h3>Orange</h3>
           <p>Citrusy, vibrant, refreshing.</p>
         </article>
-        <article class="product-card card-strawberry reveal" data-card-flavour="strawberry">
+        <article class="product-card card-strawberry reveal" data-card-flavour="strawberry" data-cursor="Taste">
           <div class="card-top"><span>03</span><span>Berry happy</span></div>
           <img src="assets/products/strawberry.png" alt="Strawberry Suncoolz" />
           <h3>Strawberry</h3>
           <p>Sweet, joyful, familiar.</p>
         </article>
-        <article class="product-card card-lychee reveal" data-card-flavour="lychee">
+        <article class="product-card card-lychee reveal" data-card-flavour="lychee" data-cursor="Taste">
           <div class="card-top"><span>04</span><span>Soft &amp; floral</span></div>
           <img src="assets/products/lychee.png" alt="Lychee Suncoolz" />
           <h3>Lychee</h3>
           <p>Delicate, juicy, dreamy.</p>
         </article>
-        <article class="product-card card-pomegranate reveal" data-card-flavour="pomegranate">
+        <article class="product-card card-pomegranate reveal" data-card-flavour="pomegranate" data-cursor="Taste">
           <div class="card-top"><span>05</span><span>Deep &amp; juicy</span></div>
           <img src="assets/products/pomegranate.png" alt="Pomegranate Suncoolz" />
           <h3>Pomegranate</h3>
@@ -187,6 +187,10 @@
   <div class="mobile-menu" aria-hidden="true">
     <a href="#flavours">Flavours</a><a href="#goodness">Our goodness</a><a href="#story">Our story</a><a
       href="#contact">Find Suncoolz</a>
+  </div>
+  <div class="sun-cursor" aria-hidden="true">
+    <div class="sun-cursor-blob"><span>Tap</span></div>
+    <div class="sun-cursor-dot"></div>
   </div>
   <script src="script.js"></script>
 </body>

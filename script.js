@@ -70,6 +70,14 @@ dots.forEach(dot => {
   dot.addEventListener('click', () => selectFlavour(dot.dataset.flavour));
 });
 
+heroProduct.addEventListener('click', advanceFlavour);
+heroProduct.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    advanceFlavour();
+  }
+});
+
 flavourControl.addEventListener('pointerenter', event => {
   if (event.pointerType === 'mouse') {
     interactionPaused = true;
@@ -171,5 +179,72 @@ window.addEventListener('scroll', () => {
 
 updateScrollMotion();
 scheduleAutoplay();
+
+const cursorRoot = document.querySelector('.sun-cursor');
+const cursorBlob = document.querySelector('.sun-cursor-blob');
+const cursorDot = document.querySelector('.sun-cursor-dot');
+const cursorLabel = cursorBlob.querySelector('span');
+const finePointer = window.matchMedia('(pointer: fine)');
+let pointerX = window.innerWidth / 2;
+let pointerY = window.innerHeight / 2;
+let followerX = pointerX;
+let followerY = pointerY;
+let previousX = pointerX;
+let previousY = pointerY;
+let cursorFrame;
+
+function renderCursor() {
+  followerX += (pointerX - followerX) * 0.16;
+  followerY += (pointerY - followerY) * 0.16;
+  const velocityX = pointerX - previousX;
+  const velocityY = pointerY - previousY;
+  const speed = Math.min(10, Math.hypot(velocityX, velocityY) * 0.045);
+  const angle = Math.atan2(velocityY, velocityX) * 180 / Math.PI;
+  cursorBlob.style.transform = `translate3d(${followerX}px,${followerY}px,0) translate(-50%,-50%) rotate(${angle}deg) scaleX(${1 + speed * 0.025})`;
+  cursorLabel.style.transform = `rotate(${-angle}deg)`;
+  previousX = pointerX;
+  previousY = pointerY;
+  cursorFrame = requestAnimationFrame(renderCursor);
+}
+
+function enableCursor() {
+  if (!finePointer.matches || reducedMotion.matches) return;
+  document.documentElement.classList.add('custom-cursor-ready');
+  if (!cursorFrame) cursorFrame = requestAnimationFrame(renderCursor);
+}
+
+function disableCursor() {
+  document.documentElement.classList.remove('custom-cursor-ready');
+  cursorRoot.classList.remove('visible', 'active', 'pressed');
+  cancelAnimationFrame(cursorFrame);
+  cursorFrame = null;
+}
+
+window.addEventListener('pointermove', event => {
+  if (!finePointer.matches || reducedMotion.matches || event.pointerType !== 'mouse') return;
+  pointerX = event.clientX;
+  pointerY = event.clientY;
+  cursorDot.style.transform = `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%)`;
+  cursorRoot.classList.add('visible');
+}, { passive: true });
+
+document.addEventListener('pointerover', event => {
+  const target = event.target.closest('[data-cursor],a,button');
+  if (!target) return;
+  cursorLabel.textContent = target.dataset.cursor || (target.matches('a') ? 'Go' : 'Tap');
+  cursorRoot.classList.add('active');
+});
+
+document.addEventListener('pointerout', event => {
+  const target = event.target.closest('[data-cursor],a,button');
+  if (target && !target.contains(event.relatedTarget)) cursorRoot.classList.remove('active');
+});
+
+document.addEventListener('pointerdown', () => cursorRoot.classList.add('pressed'));
+document.addEventListener('pointerup', () => cursorRoot.classList.remove('pressed'));
+document.documentElement.addEventListener('mouseleave', () => cursorRoot.classList.remove('visible'));
+finePointer.addEventListener('change', event => event.matches ? enableCursor() : disableCursor());
+reducedMotion.addEventListener('change', event => event.matches ? disableCursor() : enableCursor());
+enableCursor();
 
 document.querySelector('#year').textContent = new Date().getFullYear();
