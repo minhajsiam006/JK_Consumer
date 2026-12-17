@@ -14,7 +14,24 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
+<body class="is-loading">
+  <div class="site-preloader" id="sitePreloader" role="status" aria-label="Loading Suncoolz">
+    <div class="preloader-word" aria-hidden="true">SUNCOOLZ&nbsp; SUNCOOLZ&nbsp; SUNCOOLZ</div>
+    <div class="preloader-center">
+      <div class="preloader-stage" aria-hidden="true">
+        <div class="preloader-sunburst"></div>
+        <div class="preloader-disc"></div>
+        <div class="preloader-orbit"></div>
+        <div class="preloader-seeds"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <img src="assets/products/mango.png" alt="" />
+      </div>
+      <div class="preloader-brand"><span class="brand-sun"></span><strong>Suncoolz</strong></div>
+      <p>Pouring a little sunshine</p>
+      <div class="preloader-progress" aria-hidden="true"><span id="preloaderBar"></span></div>
+      <div class="preloader-meta"><span>Shake • Sip • Smile</span><strong id="preloaderCount">00</strong></div>
+      <div class="preloader-flavours" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
   <div class="page-progress" aria-hidden="true"><span></span></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Suncoolz home">

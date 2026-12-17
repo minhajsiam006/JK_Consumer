@@ -1,3 +1,51 @@
+const preloader = document.querySelector('#sitePreloader');
+const preloaderBar = document.querySelector('#preloaderBar');
+const preloaderCount = document.querySelector('#preloaderCount');
+const loaderReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loaderStartedAt = performance.now();
+const loaderMinDuration = loaderReducedMotion ? 250 : 1450;
+let loaderProgress = 0;
+let pageHasLoaded = false;
+let loaderFinished = false;
+
+function completePreloader() {
+  if (loaderFinished) return;
+  loaderFinished = true;
+  loaderProgress = 100;
+  preloaderBar.style.transform = 'scaleX(1)';
+  preloaderCount.textContent = '100';
+  setTimeout(() => {
+    document.body.classList.remove('is-loading');
+    document.body.classList.add('page-ready');
+    preloader.classList.add('is-leaving');
+    preloader.addEventListener('transitionend', () => preloader.remove(), { once: true });
+    setTimeout(() => preloader.remove(), 1200);
+  }, loaderReducedMotion ? 40 : 220);
+}
+
+function updatePreloader() {
+  const target = pageHasLoaded ? 100 : Math.min(88, (performance.now() - loaderStartedAt) / 15);
+  loaderProgress += (target - loaderProgress) * (pageHasLoaded ? 0.14 : 0.055);
+  if (pageHasLoaded && loaderProgress > 99.25) {
+    completePreloader();
+    return;
+  }
+  const rounded = Math.min(99, Math.round(loaderProgress));
+  preloaderBar.style.transform = `scaleX(${loaderProgress / 100})`;
+  preloaderCount.textContent = String(rounded).padStart(2, '0');
+  requestAnimationFrame(updatePreloader);
+}
+
+function markPageLoaded() {
+  const remaining = Math.max(0, loaderMinDuration - (performance.now() - loaderStartedAt));
+  setTimeout(() => { pageHasLoaded = true; }, remaining);
+}
+
+if (document.readyState === 'complete') markPageLoaded();
+else window.addEventListener('load', markPageLoaded, { once: true });
+setTimeout(() => { pageHasLoaded = true; }, 4500);
+requestAnimationFrame(updatePreloader);
+
 const flavours = {
   mango: { name: 'Mango', color: '#f7ad18', emoji: '🥭', image: 'assets/products/mango.png' },
   orange: { name: 'Orange', color: '#f36b21', emoji: '🍊', image: 'assets/products/orange.png' },
